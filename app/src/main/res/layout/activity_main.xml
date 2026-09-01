@@ -149,7 +149,8 @@
                     android:layout_below="@+id/recyclerView_feat_list_pencil_sketch_generation"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="10dp">
+                    android:padding="10dp"
+                    android:visibility="gone">
 
                     <TextView
                         android:id="@+id/feature_banner_face_swap_title"
@@ -176,7 +177,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/feature_banner_face_swap"
-                    android:layout_marginTop="10dp" />
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone" />
 
                 <LinearLayout
                     android:id="@+id/feature_banner"

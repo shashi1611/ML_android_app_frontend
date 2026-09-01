@@ -7,14 +7,14 @@ plugins {
 
 android {
     namespace 'com.prasthaan.dusterai'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.prasthaan.dusterai"
         minSdk 24
-        targetSdk 34
-        versionCode 10
-        versionName "1.9"
+        targetSdk 36
+        versionCode 13
+        versionName "2.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
