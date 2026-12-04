@@ -88,7 +88,9 @@ public class FeatListModalAdapterImageRestoration extends RecyclerView.Adapter<R
                     })
                     .build();
 
-            adLoader.loadAd(new AdRequest.Builder().build());
+            // Ads disabled: native ad loading commented out.
+            // adLoader.loadAd(new AdRequest.Builder().build());
+            adHolder.adContainer.setVisibility(View.GONE);
 
         } else {
 

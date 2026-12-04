@@ -83,7 +83,9 @@ public class carouselModelAdapter extends RecyclerView.Adapter<RecyclerView.View
                     })
                     .build();
 
-            adLoader.loadAd(new AdRequest.Builder().build());
+            // Ads disabled: native ad loading commented out.
+            // adLoader.loadAd(new AdRequest.Builder().build());
+            adHolder.adContainer.setVisibility(View.GONE);
 
         } else {
 

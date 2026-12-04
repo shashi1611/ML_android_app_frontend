@@ -536,31 +536,14 @@ public class MainActivity extends BaseMenuActivity {
             }
         }
 
-        // READ_EXTERNAL_STORAGE is needed only for Android 12 and below (API 32)
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-                permissionsNeeded.add(Manifest.permission.READ_EXTERNAL_STORAGE);
-            }
-        }
+        // READ_EXTERNAL_STORAGE is not requested at launch: the Photo Picker needs no permission,
+        // and the History page asks for it on demand (PermissionUtils) on Android 12 and below.
 
-        // For Android 13+ (API 33+), request new media permissions
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_IMAGES) != PackageManager.PERMISSION_GRANTED) {
-                permissionsNeeded.add(Manifest.permission.READ_MEDIA_IMAGES);
-            }
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_VIDEO) != PackageManager.PERMISSION_GRANTED) {
-                permissionsNeeded.add(Manifest.permission.READ_MEDIA_VIDEO);
-            }
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-                permissionsNeeded.add(Manifest.permission.READ_MEDIA_AUDIO);
-            }
-        }
+        // Android 13+ (API 33+): no media permissions; images are picked via the system Photo Picker.
 
         // Request permissions if they are not already granted
         if (!permissionsNeeded.isEmpty()) {
             requestPermissionLauncher.launch(permissionsNeeded.toArray(new String[0]));
-        } else {
-            Toast.makeText(this, "All necessary permissions are already granted!", Toast.LENGTH_SHORT).show();
         }
     }
 

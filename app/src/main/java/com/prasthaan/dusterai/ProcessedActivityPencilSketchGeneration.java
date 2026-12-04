@@ -53,18 +53,35 @@ public class ProcessedActivityPencilSketchGeneration extends BaseMenuActivity {
     private String downloadedImageName;
 
     public void loadRewardedAd() {
-        AdRequest adRequest = new AdRequest.Builder().build();
-        RewardedAd.load(this, "ca-app-pub-4827086355311757/3217344170", adRequest, new RewardedAdLoadCallback() {
-            @Override
-            public void onAdLoaded(@NonNull RewardedAd ad) {
-                rewardedAd = ad;
-            }
+        // Ads disabled: rewarded ad loading commented out (rewardedAd stays null).
+//        AdRequest adRequest = new AdRequest.Builder().build();
+//        RewardedAd.load(this, "ca-app-pub-4827086355311757/3217344170", adRequest, new RewardedAdLoadCallback() {
+//            @Override
+//            public void onAdLoaded(@NonNull RewardedAd ad) {
+//                rewardedAd = ad;
+//            }
+//
+//            @Override
+//            public void onAdFailedToLoad(@NonNull LoadAdError adError) {
+//                rewardedAd = null;
+//            }
+//        });
+    }
 
-            @Override
-            public void onAdFailedToLoad(@NonNull LoadAdError adError) {
-                rewardedAd = null;
-            }
-        });
+    private void startVideoDownload(String videoUrl) {
+        if (videoUrl != null) {
+            DownloadManager downloadManager = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+            Uri uri = Uri.parse(videoUrl);
+
+            DownloadManager.Request request = new DownloadManager.Request(uri);
+            request.setTitle("Downloading video");
+            request.setDescription("Saving video to Downloads");
+            request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+            request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "sketch_video.mp4");
+
+            downloadManager.enqueue(request);
+            Toast.makeText(this, "Download started...", Toast.LENGTH_SHORT).show();
+        }
     }
 
     @Override
@@ -137,8 +154,8 @@ public class ProcessedActivityPencilSketchGeneration extends BaseMenuActivity {
 
                         // Now show reward ad confirmation dialog
                         if (rewardedAd == null) {
-                            Toast.makeText(this, "Ad not loaded yet. Please try again shortly.", Toast.LENGTH_SHORT).show();
-                            loadRewardedAd();
+                            // No ad available (ads disabled): download directly.
+                            startVideoDownload(videoUrl);
                             return;
                         }
 

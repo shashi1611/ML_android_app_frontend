@@ -103,40 +103,28 @@ public class ProcessedActivity extends BaseMenuActivity {
             }
         }
 
-        // For Android 13+ (API 33+), request new media permissions
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_IMAGES) != PackageManager.PERMISSION_GRANTED) {
-                permissionsNeeded.add(Manifest.permission.READ_MEDIA_IMAGES);
-            }
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_VIDEO) != PackageManager.PERMISSION_GRANTED) {
-                permissionsNeeded.add(Manifest.permission.READ_MEDIA_VIDEO);
-            }
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-                permissionsNeeded.add(Manifest.permission.READ_MEDIA_AUDIO);
-            }
-        }
+        // Android 13+ (API 33+): no media permissions; images are picked via the system Photo Picker.
 
         // Request permissions if they are not already granted
         if (!permissionsNeeded.isEmpty()) {
             requestPermissionLauncher.launch(permissionsNeeded.toArray(new String[0]));
-        } else {
-            Toast.makeText(this, "All necessary permissions are already granted!", Toast.LENGTH_SHORT).show();
         }
     }
 
     private void loadRewardedAd() {
-        AdRequest adRequest = new AdRequest.Builder().build();
-        RewardedAd.load(this, "ca-app-pub-4827086355311757/6989068229", adRequest, new RewardedAdLoadCallback() {
-            @Override
-            public void onAdLoaded(@NonNull RewardedAd ad) {
-                rewardedAd = ad;
-            }
-
-            @Override
-            public void onAdFailedToLoad(@NonNull LoadAdError adError) {
-                rewardedAd = null;
-            }
-        });
+        // Ads disabled: rewarded ad loading commented out (rewardedAd stays null).
+//        AdRequest adRequest = new AdRequest.Builder().build();
+//        RewardedAd.load(this, "ca-app-pub-4827086355311757/6989068229", adRequest, new RewardedAdLoadCallback() {
+//            @Override
+//            public void onAdLoaded(@NonNull RewardedAd ad) {
+//                rewardedAd = ad;
+//            }
+//
+//            @Override
+//            public void onAdFailedToLoad(@NonNull LoadAdError adError) {
+//                rewardedAd = null;
+//            }
+//        });
     }
 
     @Override
@@ -185,8 +173,10 @@ public class ProcessedActivity extends BaseMenuActivity {
 
         btnDownload.setOnClickListener(v -> {
             if (rewardedAd == null) {
-                Toast.makeText(this, "Ad not loaded yet. Please try again shortly.", Toast.LENGTH_SHORT).show();
-                loadRewardedAd(); // Preload if not ready
+                // No ad available (ads disabled): download directly.
+                downloadImage(imageUrl);
+                ReviewHelper.launchReviewIfEligible(this);
+                Toast.makeText(this, "Download started. See the notification.", Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -239,8 +229,8 @@ public class ProcessedActivity extends BaseMenuActivity {
 //        btnShare.setOnClickListener(v -> shareImageFromPresignedUrl(imageUrl));
         btnShare.setOnClickListener(v -> {
             if (rewardedAd == null) {
-                Toast.makeText(this, "Ad not loaded yet. Please try again shortly.", Toast.LENGTH_SHORT).show();
-                loadRewardedAd(); // Preload if not ready
+                // No ad available (ads disabled): share directly.
+                shareImageFromPresignedUrl(imageUrl);
                 return;
             }
 
@@ -281,14 +271,15 @@ public class ProcessedActivity extends BaseMenuActivity {
 
 //        <<<<<<<<<<<<<<<<<<<<<<<<<<<<ad part>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-        MobileAds.initialize(this, initializationStatus -> {
-        });
+        // Ads disabled: banner ad loading commented out.
+//        MobileAds.initialize(this, initializationStatus -> {
+//        });
 
         // Find Ad Container
         adContainerViewDownloadPage = findViewById(R.id.ad_view_container_download_page);
 
         // Create a new AdView and load an ad
-        loadAdaptiveBannerAd();
+//        loadAdaptiveBannerAd();
 
     }
 
@@ -310,7 +301,7 @@ public class ProcessedActivity extends BaseMenuActivity {
 
         // Load the ad
         AdRequest adRequest = new AdRequest.Builder().build();
-        adViewDownloadPage.loadAd(adRequest);
+//        adViewDownloadPage.loadAd(adRequest);  // Ads disabled
     }
 
     private AdSize getAdSize() {

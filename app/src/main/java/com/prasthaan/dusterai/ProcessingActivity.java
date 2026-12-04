@@ -193,12 +193,10 @@ public class ProcessingActivity extends BaseMenuActivity {
 
     private void requestPermissions() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED ||
-                    checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-
+            // Only the camera needs a runtime permission; gallery uses the Photo Picker.
+            if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
                 requestPermissions(new String[]{
-                        Manifest.permission.CAMERA,
-                        Manifest.permission.READ_EXTERNAL_STORAGE
+                        Manifest.permission.CAMERA
                 }, REQUEST_PERMISSIONS);
             }
         }
@@ -227,15 +225,7 @@ public class ProcessingActivity extends BaseMenuActivity {
     }
 
     private void requestPermissionIfNeeded() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (checkSelfPermission(Manifest.permission.READ_MEDIA_IMAGES) != PackageManager.PERMISSION_GRANTED) {
-                requestPermissions(new String[]{Manifest.permission.READ_MEDIA_IMAGES}, 1001);
-            }
-        } else {
-            if (checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-                requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 1001);
-            }
-        }
+        // The Photo Picker needs no storage permission; nothing to request.
     }
 
 
@@ -366,14 +356,15 @@ public class ProcessingActivity extends BaseMenuActivity {
 
 //        <<<<<<<<<<<<<<<<<<<<<<<<<<<<<ad part >>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-        MobileAds.initialize(this, initializationStatus -> {
-        });
+        // Ads disabled: banner ad loading commented out.
+//        MobileAds.initialize(this, initializationStatus -> {
+//        });
 
         // Find Ad Container
         adContainerView = findViewById(R.id.ad_view_container);
 
         // Create a new AdView and load an ad
-        loadAdaptiveBannerAd();
+//        loadAdaptiveBannerAd();
 
         imagePickerLauncher =
                 registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
@@ -588,7 +579,7 @@ public class ProcessingActivity extends BaseMenuActivity {
 
         // Load the ad
         AdRequest adRequest = new AdRequest.Builder().build();
-        adView.loadAd(adRequest);
+//        adView.loadAd(adRequest);  // Ads disabled
     }
 
     //    <<<<<<<<<<<<<<<<<<<<<<<<<<<<<get image from gallery and pass to the api >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>

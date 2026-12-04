@@ -53,18 +53,19 @@ public class ProcessedActivityRestoredImg extends BaseMenuActivity {
     private String downloadedImageName;
 
     public void loadRewardedAd() {
-        AdRequest adRequest = new AdRequest.Builder().build();
-        RewardedAd.load(this, "ca-app-pub-4827086355311757/5843507510", adRequest, new RewardedAdLoadCallback() {
-            @Override
-            public void onAdLoaded(@NonNull RewardedAd ad) {
-                rewardedAd = ad;
-            }
-
-            @Override
-            public void onAdFailedToLoad(@NonNull LoadAdError adError) {
-                rewardedAd = null;
-            }
-        });
+        // Ads disabled: rewarded ad loading commented out (rewardedAd stays null).
+//        AdRequest adRequest = new AdRequest.Builder().build();
+//        RewardedAd.load(this, "ca-app-pub-4827086355311757/5843507510", adRequest, new RewardedAdLoadCallback() {
+//            @Override
+//            public void onAdLoaded(@NonNull RewardedAd ad) {
+//                rewardedAd = ad;
+//            }
+//
+//            @Override
+//            public void onAdFailedToLoad(@NonNull LoadAdError adError) {
+//                rewardedAd = null;
+//            }
+//        });
     }
 
     @Override
@@ -125,8 +126,15 @@ public class ProcessedActivityRestoredImg extends BaseMenuActivity {
 
         btnDownload.setOnClickListener(v -> {
             if (rewardedAd == null) {
-                Toast.makeText(this, "Ad not loaded yet. Please try again shortly.", Toast.LENGTH_SHORT).show();
-                loadRewardedAd(); // Load again if needed
+                // No ad available (ads disabled): download directly.
+                try {
+                    downloadImage(restoredImageUrl);
+                    ReviewHelper.launchReviewIfEligible(this);
+                    Toast.makeText(this, "Download started, see the notification", Toast.LENGTH_SHORT).show();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    Toast.makeText(this, "Error starting download", Toast.LENGTH_SHORT).show();
+                }
                 return;
             }
 
@@ -175,8 +183,8 @@ public class ProcessedActivityRestoredImg extends BaseMenuActivity {
 //        btnShare.setOnClickListener(v -> shareImageFromPresignedUrl(restoredImageUrl));
         btnShare.setOnClickListener(v -> {
             if (rewardedAd == null) {
-                Toast.makeText(this, "Ad not loaded yet. Please try again shortly.", Toast.LENGTH_SHORT).show();
-                loadRewardedAd(); // Load again if needed
+                // No ad available (ads disabled): share directly.
+                shareImageFromPresignedUrl(restoredImageUrl);
                 return;
             }
 

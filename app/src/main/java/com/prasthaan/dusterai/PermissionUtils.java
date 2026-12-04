@@ -14,11 +14,8 @@ public class PermissionUtils {
 
     public static boolean isReadPermissionGranted(Activity activity) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            // Android 13+
-            int images = ContextCompat.checkSelfPermission(activity, Manifest.permission.READ_MEDIA_IMAGES);
-            int videos = ContextCompat.checkSelfPermission(activity, Manifest.permission.READ_MEDIA_VIDEO);
-            return images == PackageManager.PERMISSION_GRANTED &&
-                    videos == PackageManager.PERMISSION_GRANTED;
+            // Android 13+: the app reads only files it saved itself, which needs no permission.
+            return true;
         } else {
             // Android 9 to 12
             int read = ContextCompat.checkSelfPermission(activity, Manifest.permission.READ_EXTERNAL_STORAGE);
@@ -28,14 +25,8 @@ public class PermissionUtils {
 
     public static void requestReadPermission(Activity activity) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            ActivityCompat.requestPermissions(
-                    activity,
-                    new String[]{
-                            Manifest.permission.READ_MEDIA_IMAGES,
-                            Manifest.permission.READ_MEDIA_VIDEO
-                    },
-                    REQUEST_CODE_READ_STORAGE
-            );
+            // Nothing to request on Android 13+.
+            return;
         } else {
             ActivityCompat.requestPermissions(
                     activity,
