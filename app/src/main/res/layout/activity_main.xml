@@ -4,289 +4,248 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#1C2B46"
+    android:background="@drawable/ds_header_glow"
     android:fitsSystemWindows="true"
     tools:context=".MainActivity">
 
-    <FrameLayout
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_above="@+id/separator_line">
+        android:layout_height="match_parent"
+        android:layout_above="@+id/bottom_navigation"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:scrollbars="none">
 
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardView"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="300dp">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp">
 
-            <!-- FrameLayout inside CardView -->
-            <FrameLayout
+            <!-- Header -->
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <!-- RecyclerView -->
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/recyclerViewCarousel"
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="AI photo enhancer"
+                        android:textAppearance="@style/TextAppearance.Duster.Overline" />
+
+                    <TextView
+                        android:id="@+id/app_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Duster AI"
+                        android:textAppearance="@style/TextAppearance.Duster.Display" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/ds_icon_circle"
+                    android:contentDescription="@null"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_sparkle"
+                    app:tint="@color/ds_primary" />
+            </LinearLayout>
+
+            <!-- Hero carousel -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardView"
+                style="@style/Widget.Duster.Card"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginTop="20dp">
+
+                <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:overScrollMode="never"
-                    android:scrollbars="none" />
+                    android:layout_height="match_parent">
 
-                <!-- TextView Overlay -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerViewCarousel"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:overScrollMode="never"
+                        android:scrollbars="none" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:layout_gravity="bottom"
+                        android:background="@drawable/ds_hero_scrim" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Sharper. Clearer. Restored."
+                                android:textAppearance="@style/TextAppearance.Duster.Subtitle" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Bring any photo back to life in seconds"
+                                android:textAppearance="@style/TextAppearance.Duster.Caption"
+                                android:textColor="@color/ds_on_surface_variant" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/dot_container"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="horizontal" />
+                    </LinearLayout>
+                </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Tools section -->
+            <LinearLayout
+                android:id="@+id/feature_banner_image_restoratiion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
                 <TextView
-                    android:id="@+id/app_name"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/feature_banner_image_restoratiion1"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="top|start"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginTop="20dp"
-                    android:shadowColor="@android:color/black"
-                    android:shadowDx="2"
-                    android:shadowDy="2"
-                    android:shadowRadius="4"
-                    android:text="Duster AI"
-                    android:textColor="#312323"
-                    android:textSize="34sp"
-                    android:textStyle="bold" />
-                <!-- Dot Indicator Layout -->
-                <LinearLayout
-                    android:id="@+id/dot_container"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="bottom|center_horizontal"
-                    android:layout_marginBottom="12dp"
-                    android:gravity="center"
-                    android:orientation="horizontal" />
-            </FrameLayout>
+                    android:layout_weight="1"
+                    android:text="Image upscaling"
+                    android:textAppearance="@style/TextAppearance.Duster.Title" />
 
-
-        </androidx.cardview.widget.CardView>
-
-
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginTop="300dp">
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <LinearLayout
-                    android:id="@+id/feature_banner_image_restoratiion"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="10dp">
-
-                    <TextView
-                        android:id="@+id/feature_banner_image_restoratiion1"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Image upscaling"
-                        android:textColor="@android:color/white"
-                        android:textSize="20sp" />
-
-                    <ImageView
-                        android:id="@+id/swipeRightArrowImageUpscaling"
-                        android:layout_width="19dp"
-                        android:layout_height="19dp"
-                        android:layout_gravity="center_vertical"
-                        android:layout_marginStart="8dp"
-                        android:src="@drawable/baseline_arrow_forward_ios_24"
-                        app:tint="@color/white" />
-                </LinearLayout>
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/recyclerView_feat_list_image_restoration"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/feature_banner_image_restoratiion"
-                    android:layout_marginTop="10dp" />
-
-
-                <LinearLayout
-                    android:id="@+id/feature_banner_pencil_Sketch_generation"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/recyclerView_feat_list_image_restoration"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="10dp">
-
-                    <TextView
-                        android:id="@+id/feature_banner_pencil_sketch_generation"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Artistic Pencil Sketch"
-                        android:textColor="@android:color/white"
-                        android:textSize="20sp" />
-
-                    <ImageView
-                        android:id="@+id/swipeRightArrowPencilSketchGeneration"
-                        android:layout_width="19dp"
-                        android:layout_height="19dp"
-                        android:layout_gravity="center_vertical"
-                        android:layout_marginStart="8dp"
-                        android:src="@drawable/baseline_arrow_forward_ios_24"
-                        app:tint="@color/white" />
-                </LinearLayout>
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/recyclerView_feat_list_pencil_sketch_generation"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/feature_banner_pencil_Sketch_generation"
-                    android:layout_marginTop="10dp" />
-
-
-                <LinearLayout
-                    android:id="@+id/feature_banner_face_swap"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/recyclerView_feat_list_pencil_sketch_generation"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="10dp"
-                    android:visibility="gone">
-
-                    <TextView
-                        android:id="@+id/feature_banner_face_swap_title"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Face swap"
-                        android:textColor="@android:color/white"
-                        android:textSize="20sp" />
-
-                    <ImageView
-                        android:id="@+id/swipeRightArrowFaceSwap"
-                        android:layout_width="19dp"
-                        android:layout_height="19dp"
-                        android:layout_gravity="center_vertical"
-                        android:layout_marginStart="8dp"
-                        android:src="@drawable/baseline_arrow_forward_ios_24"
-                        app:tint="@color/white" />
-                </LinearLayout>
-
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/recyclerView_feat_list_face_swap"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/feature_banner_face_swap"
-                    android:layout_marginTop="10dp"
+                <ImageView
+                    android:id="@+id/swipeRightArrowImageUpscaling"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_chevron_right"
                     android:visibility="gone" />
+            </LinearLayout>
 
-                <LinearLayout
-                    android:id="@+id/feature_banner"
-                    android:layout_width="match_parent"
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Pick a tool to get started"
+                android:textAppearance="@style/TextAppearance.Duster.Body" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView_feat_list_image_restoration"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
+
+            <!-- Trust note -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginEnd="6dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_lock"
+                    app:tint="@color/ds_on_surface_muted" />
+
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/recyclerView_feat_list_face_swap"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="10dp">
+                    android:text="Your photos are processed securely"
+                    android:textAppearance="@style/TextAppearance.Duster.Caption" />
+            </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/feature_banner1"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Image to painting"
-                        android:textColor="@android:color/white"
-                        android:textSize="20sp"
+            <!-- Hidden features: views kept so MainActivity can still bind them -->
+            <ImageView
+                android:id="@+id/swipeRightArrowPencilSketchGeneration"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
 
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView_feat_list_pencil_sketch_generation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
 
-                        />
+            <ImageView
+                android:id="@+id/swipeRightArrowFaceSwap"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
 
-                    <ImageView
-                        android:id="@+id/swipeRightArrowImageToPainting"
-                        android:layout_width="19dp"
-                        android:layout_height="19dp"
-                        android:layout_gravity="center_vertical"
-                        android:layout_marginStart="8dp"
-                        android:src="@drawable/baseline_arrow_forward_ios_24"
-                        app:tint="@color/white" />
-                </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView_feat_list_face_swap"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/recyclerView_feat_list"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/feature_banner"
-                    android:layout_marginTop="10dp" />
+            <ImageView
+                android:id="@+id/swipeRightArrowImageToPainting"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
 
-                <LinearLayout
-                    android:id="@+id/second_feature_banner"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/recyclerView_feat_list"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="10dp">
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView_feat_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
 
-                    <TextView
-                        android:id="@+id/second_feature_banner_title"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Season Changer"
-                        android:textColor="@android:color/white"
-                        android:textSize="20sp" />
+            <ImageView
+                android:id="@+id/swipeRightArrowSeasonChanger"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
 
-                    <ImageView
-                        android:id="@+id/swipeRightArrowSeasonChanger"
-                        android:layout_width="19dp"
-                        android:layout_height="19dp"
-                        android:layout_gravity="center_vertical"
-                        android:layout_marginStart="8dp"
-                        android:src="@drawable/baseline_arrow_forward_ios_24"
-                        app:tint="@color/white" />
-                </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView_feat_list2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/recyclerView_feat_list2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/second_feature_banner"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="20dp" />
-            </RelativeLayout>
-        </ScrollView>
-    </FrameLayout>
-
-    <View
-        android:id="@+id/separator_line"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_above="@id/bottom_navigation_card"
-        android:background="#FFFFFF"
-        android:backgroundTint="@color/white" />
-
-    <androidx.cardview.widget.CardView
-        android:id="@+id/bottom_navigation_card"
+    <include
+        android:id="@+id/bottom_navigation"
+        layout="@layout/ds_bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_marginLeft="5dp"
-        android:layout_marginRight="5dp"
-        android:background="#1C2B46"
-        android:elevation="20dp"
-        app:cardCornerRadius="10dp">
-
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/bottom_navigation"
-            android:layout_width="match_parent"
-            android:layout_height="70dp"
-            android:background="#1C2B46"
-            app:itemIconTint="@color/white"
-            app:itemTextColor="@color/white"
-            app:labelVisibilityMode="labeled"
-            app:menu="@menu/bottom_navigation" />
-    </androidx.cardview.widget.CardView>
+        android:layout_alignParentBottom="true" />
 
 </RelativeLayout>
-

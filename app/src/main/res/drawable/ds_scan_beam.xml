@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glowing scan beam: a soft trail fading up into a bright leading edge at the bottom. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="#225B8CFF"
+                android:endColor="#885B8CFF"
+                android:startColor="#005B8CFF" />
+        </shape>
+    </item>
+    <item android:gravity="bottom" android:height="3dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="0"
+                android:centerColor="#FFFFFFFF"
+                android:endColor="#008B5CF6"
+                android:startColor="#008B5CF6" />
+        </shape>
+    </item>
+</layer-list>

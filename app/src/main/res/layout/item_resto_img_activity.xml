@@ -1,42 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One restored face crop on the Restore result screen -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
+    android:layout_width="160dp"
     android:layout_height="wrap_content"
-    android:layout_margin="10dp">
+    android:layout_marginHorizontal="6dp"
+    android:orientation="vertical">
 
-    <androidx.cardview.widget.CardView
+    <com.google.android.material.card.MaterialCardView
         android:id="@+id/item_card"
+        style="@style/Widget.Duster.Card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardCornerRadius="10dp">
-
+        app:cardCornerRadius="16dp">
 
         <ImageView
             android:id="@+id/result_face_img_resto"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:scaleType="centerCrop"></ImageView>
+            android:layout_height="190dp"
+            android:contentDescription="Restored face"
+            android:scaleType="centerCrop" />
+    </com.google.android.material.card.MaterialCardView>
 
-
-    </androidx.cardview.widget.CardView>
-
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/button_download_face_resto_img"
+        style="@style/Widget.Duster.Button.Tonal"
         android:layout_width="match_parent"
-        android:layout_height="35dp"
-        android:layout_below="@id/item_card"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/bg_button"
-        android:gravity="center"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="4"
-        android:text="Download"
-        android:textAlignment="center"
-        android:textSize="12sp"
-        app:backgroundTint="@null"
-        app:rippleColor="@null" />
-
-
-</RelativeLayout>
+        android:layout_height="44dp"
+        android:layout_marginTop="8dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:minHeight="44dp"
+        android:text="Save"
+        android:textSize="13sp"
+        app:cornerRadius="12dp"
+        app:icon="@drawable/baseline_download_24"
+        app:iconSize="18dp" />
+</LinearLayout>

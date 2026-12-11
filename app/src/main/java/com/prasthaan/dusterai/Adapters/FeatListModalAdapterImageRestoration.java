@@ -47,7 +47,7 @@ public class FeatListModalAdapterImageRestoration extends RecyclerView.Adapter<R
             View adView = LayoutInflater.from(context).inflate(R.layout.native_ad_layout, parent, false);
             return new AdViewHolder(adView);
         } else {
-            View view = LayoutInflater.from(context).inflate(R.layout.item_grid, parent, false);
+            View view = LayoutInflater.from(context).inflate(R.layout.item_feature_card, parent, false);
             return new FeatureViewHolder(view);
 
         }
@@ -98,6 +98,9 @@ public class FeatListModalAdapterImageRestoration extends RecyclerView.Adapter<R
             FeatureViewHolder featureHolder = (FeatureViewHolder) holder;
             featureHolder.imageView.setImageResource(model.getImg());
             featureHolder.textView.setText(model.getFeat_name());
+            featureHolder.descView.setText(describe(model.getFeat_name()));
+            featureHolder.badgeView.setVisibility(
+                    Objects.equals(model.getFeat_name(), "Enhance 4X") ? View.VISIBLE : View.GONE);
 
 
             featureHolder.itemView.setOnClickListener((view) -> {
@@ -223,16 +226,25 @@ public class FeatListModalAdapterImageRestoration extends RecyclerView.Adapter<R
         }
     }
 
+    private static String describe(String featureName) {
+        if ("Restore image".equals(featureName)) return "Repair old, blurry and damaged photos";
+        if ("Enhance 2X".equals(featureName)) return "Double the resolution with sharper details";
+        if ("Enhance 4X".equals(featureName)) return "Maximum detail for prints and wallpapers";
+        return "";
+    }
+
     public static class FeatureViewHolder extends RecyclerView.ViewHolder {
         ImageView imageView;
         TextView textView;
-
+        TextView descView;
+        TextView badgeView;
 
         public FeatureViewHolder(@NonNull View itemView) {
             super(itemView);
             imageView = itemView.findViewById(R.id.feat_img);
             textView = itemView.findViewById(R.id.feat_title);
-
+            descView = itemView.findViewById(R.id.feat_desc);
+            badgeView = itemView.findViewById(R.id.feat_badge);
         }
     }
 

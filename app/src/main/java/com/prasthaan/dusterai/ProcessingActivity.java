@@ -99,6 +99,8 @@ public class ProcessingActivity extends BaseMenuActivity {
     private Dialog progressDialog;
     private TextView timerText;
     private CountDownTimer countDownTimer;
+    private LoadingAnimations genAnimations;
+    private com.google.android.material.progressindicator.LinearProgressIndicator genProgress;
     private AdView adView;
     private FrameLayout adContainerView;
     private boolean isAppInForeground = true;
@@ -142,36 +144,68 @@ public class ProcessingActivity extends BaseMenuActivity {
         // Initialize countdown
         timerText = progressDialog.findViewById(R.id.timer_text);
         minimizeAppTextView = progressDialog.findViewById(R.id.minimize_app_textview);
-        startCountdown(process);
-        if (Objects.equals(process, "Restore image") || Objects.equals(process, "Enhance resolution 2X")) {
-            minimizeAppTextView.setVisibility(View.VISIBLE);
-        }
+        genProgress = progressDialog.findViewById(R.id.gen_progress);
+        int totalTime = totalTimeFor(process);
+        startGenerationAnimation(totalTime);
+        startCountdown(totalTime);
     }
 
-    private void startCountdown(String process) {
-        int total_time;
-        if (Objects.equals(process, "Restore image")) {
-            total_time = TOTAL_TIME_RESTORE_IMAGE;
-        } else if (Objects.equals(process, "Enhance 2X")) {
-            total_time = TOTAL_TIME_ENHANCE_IMAGE_2X;
-        } else if (Objects.equals(process, "Enhance 4X")) {
-            total_time = TOTAL_TIME_ENHANCE_IMAGE_4X;
-        } else if (Objects.equals(process, "✨ Soft Sketch")) {
-            total_time = TOTAL_TIME_SMALL_PENCIL;
-        } else {
-            total_time = TOTAL_TIME;
+    /** Shows the user's own photo in the dialog with a scan beam, sparkle pulse and rotating stages. */
+    private void startGenerationAnimation(int totalTimeSeconds) {
+        if (genAnimations != null) genAnimations.stop();
+        genAnimations = new LoadingAnimations();
+
+        ImageView preview = progressDialog.findViewById(R.id.gen_preview);
+        View frame = progressDialog.findViewById(R.id.gen_frame);
+        File source = imageFileFromFileUploader != null ? imageFileFromFileUploader : imageFileFromCamera;
+        if (source != null) {
+            Glide.with(this).load(source).centerCrop().into(preview);
         }
-        countDownTimer = new CountDownTimer(total_time * 1000, 1000) {
+
+        genAnimations.sharpenOver(preview, totalTimeSeconds * 1000L);
+        genAnimations.scan(progressDialog.findViewById(R.id.gen_scan_beam), frame);
+        genAnimations.pulse(progressDialog.findViewById(R.id.gen_halo), 0.7f, 1.25f, 900);
+        genAnimations.pulse(progressDialog.findViewById(R.id.gen_sparkle), 0.92f, 1.08f, 900);
+        genAnimations.rotateMessages(progressDialog.findViewById(R.id.gen_stage), new String[]{
+                "Analyzing your photo…",
+                "Detecting edges and textures…",
+                "Upscaling pixels…",
+                "Sharpening fine details…",
+                "Reducing noise and artifacts…",
+                "Balancing colors…",
+                "Adding the finishing touches…"
+        }, 3500);
+    }
+
+    private int totalTimeFor(String process) {
+        if (Objects.equals(process, "Restore image")) {
+            return TOTAL_TIME_RESTORE_IMAGE;
+        } else if (Objects.equals(process, "Enhance 2X")) {
+            return TOTAL_TIME_ENHANCE_IMAGE_2X;
+        } else if (Objects.equals(process, "Enhance 4X")) {
+            return TOTAL_TIME_ENHANCE_IMAGE_4X;
+        } else if (Objects.equals(process, "✨ Soft Sketch")) {
+            return TOTAL_TIME_SMALL_PENCIL;
+        }
+        return TOTAL_TIME;
+    }
+
+    private void startCountdown(int totalTime) {
+        final long totalMs = totalTime * 1000L;
+        // Tick quickly so the progress bar fills smoothly. It stops at 95% until the result arrives.
+        countDownTimer = new CountDownTimer(totalMs, 200) {
             @Override
             public void onTick(long millisUntilFinished) {
-                int secondsLeft = (int) (millisUntilFinished / 1000);
-                timerText.setText("Generating: " + secondsLeft + "s remaining");
+                int secondsLeft = (int) Math.ceil(millisUntilFinished / 1000.0);
+                timerText.setText("About " + secondsLeft + "s remaining");
+                float done = 1f - (float) millisUntilFinished / totalMs;
+                genProgress.setProgress((int) (done * 950));
             }
 
             @Override
             public void onFinish() {
-                timerText.setText("Still processing your image is heavy please keep patience!");
-//                dismissDialog();
+                genProgress.setProgress(950);
+                timerText.setText("Almost there. Large photos take a little longer…");
             }
         }.start();
     }
@@ -179,6 +213,7 @@ public class ProcessingActivity extends BaseMenuActivity {
     private void dismissDialog() {
         if (progressDialog != null && progressDialog.isShowing()) {
             countDownTimer.cancel();
+            if (genAnimations != null) genAnimations.stop();
             progressDialog.dismiss();
         }
     }
@@ -188,6 +223,9 @@ public class ProcessingActivity extends BaseMenuActivity {
         super.onDestroy();
         if (countDownTimer != null) {
             countDownTimer.cancel();
+        }
+        if (genAnimations != null) {
+            genAnimations.stop();
         }
     }
 
@@ -233,7 +271,8 @@ public class ProcessingActivity extends BaseMenuActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
+        // Removed FLAG_LAYOUT_NO_LIMITS: it hid system-bar insets; EdgeToEdge + BaseMenuActivity handle insets.
+        // getWindow().setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
         if (!isConnected()) {
             startActivity(new Intent(this, NoInternetActivity.class));
             finish();

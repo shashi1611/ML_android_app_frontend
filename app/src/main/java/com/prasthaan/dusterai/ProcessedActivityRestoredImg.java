@@ -72,7 +72,8 @@ public class ProcessedActivityRestoredImg extends BaseMenuActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
+        // Removed FLAG_LAYOUT_NO_LIMITS: it hid system-bar insets; EdgeToEdge + BaseMenuActivity handle insets.
+        // getWindow().setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
         setContentView(R.layout.activity_processed_restored_img);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -97,18 +98,23 @@ public class ProcessedActivityRestoredImg extends BaseMenuActivity {
 
         ArrayList<String> faceUrls = intent.getStringArrayListExtra("RESTORED_FACE_URLS");
         if (restoredImageUrl != null) {
-            Glide.with(this)
-                    .load(restoredImageUrl)
-                    .placeholder(R.drawable.loadingimagepleasewait)
-                    .error(R.drawable.errorloadingimage)
-                    .into(imageViewRestoImg);
-
-
+            // Animated loading overlay until the full-resolution result arrives
+            LoadingAnimations.loadResult(this, restoredImageUrl, imageViewRestoImg);
         } else {
             Toast.makeText(this, "Image URL not received", Toast.LENGTH_SHORT).show();
+            imageViewRestoImg.setImageResource(R.drawable.errorloadingimage);
+            findViewById(R.id.result_loading_overlay).setVisibility(View.GONE);
         }
 
-        if (!faceUrls.isEmpty()) {
+        // In-app reporting of offensive AI-generated content (Play AI-Generated Content policy)
+        findViewById(R.id.report_content_button).setOnClickListener(v -> {
+            ArrayList<String> reported = new ArrayList<>();
+            reported.add(restoredImageUrl);
+            if (faceUrls != null) reported.addAll(faceUrls);
+            ReportHelper.showReportDialog(this, "Restore image", reported);
+        });
+
+        if (faceUrls != null && !faceUrls.isEmpty()) {
             for (String url : faceUrls) {
                 listImageRestorationRes.add(new ModalResultRestoImg(url));
             }
@@ -275,6 +281,8 @@ public class ProcessedActivityRestoredImg extends BaseMenuActivity {
 
 
     public void shareImageFromPresignedUrl(String imageUrl) {
+        // Animate the Share button while the image downloads for the share sheet
+        Runnable restoreShare = LoadingAnimations.buttonBusy(btnShare, "Preparing");
         new Thread(() -> {
             try {
                 // Download image from presigned URL
@@ -283,6 +291,7 @@ public class ProcessedActivityRestoredImg extends BaseMenuActivity {
                 connection.connect();
 
                 if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
+                    restoreShare.run();
                     runOnUiThread(() -> Toast.makeText(this, "Failed to download image!", Toast.LENGTH_SHORT).show());
                     return;
                 }
@@ -312,10 +321,12 @@ public class ProcessedActivityRestoredImg extends BaseMenuActivity {
                 shareIntent.putExtra(Intent.EXTRA_STREAM, contentUri);
                 shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
+                restoreShare.run();
                 runOnUiThread(() -> startActivity(Intent.createChooser(shareIntent, "Share Image via")));
 
             } catch (Exception e) {
                 e.printStackTrace();
+                restoreShare.run();
                 runOnUiThread(() -> Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show());
             }
         }).start();

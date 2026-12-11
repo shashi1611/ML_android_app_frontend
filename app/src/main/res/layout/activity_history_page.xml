@@ -5,97 +5,81 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#1C2B46"
+    android:background="@drawable/ds_header_glow"
     android:fitsSystemWindows="true"
     tools:context=".HistoryPage">
 
-    <!-- Toolbar Title -->
-    <androidx.cardview.widget.CardView
+    <!-- Header -->
+    <LinearLayout
         android:id="@+id/titlecard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="5dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginRight="5dp"
-        android:layout_marginBottom="5dp"
-        android:background="#1C2B46"
-        android:backgroundTint="#1C2B46"
-        app:cardElevation="20dp">
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Your library"
+            android:textAppearance="@style/TextAppearance.Duster.Overline" />
 
         <TextView
             android:id="@+id/history_title"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:padding="10dp"
+            android:layout_marginTop="2dp"
             android:text="History"
-            android:textAlignment="center"
-            android:textColor="@android:color/white"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-    </androidx.cardview.widget.CardView>
+            android:textAppearance="@style/TextAppearance.Duster.Display" />
 
-    <!-- RecyclerView -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Photos you've downloaded from Duster AI"
+            android:textAppearance="@style/TextAppearance.Duster.Body" />
+    </LinearLayout>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewHistory"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@+id/bottom_navigation_card"
+        android:layout_above="@+id/bottom_navigation"
         android:layout_below="@+id/titlecard"
-        android:clipToPadding="false" />
+        android:clipToPadding="false"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="16dp" />
 
-    <!-- No History Text -->
-    <TextView
-        android:id="@+id/no_history_text"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:gravity="center"
-        android:text="No history yet!"
-        android:textColor="@color/white"
-        android:textSize="18sp"
-        android:visibility="gone" />
-
-    <!-- Optional Lottie Animation -->
+    <!-- Empty state -->
     <com.airbnb.lottie.LottieAnimationView
         android:id="@+id/no_data_animation"
-        android:layout_width="250dp"
-        android:layout_height="250dp"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
         android:layout_centerInParent="true"
         android:visibility="gone"
         app:lottie_autoPlay="true"
         app:lottie_fileName="no_data.json"
         app:lottie_loop="true" />
 
-    <!-- White separator line -->
-    <View
-        android:id="@+id/separator_line"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_above="@id/bottom_navigation_card"
-        android:background="#FFFFFF"
-        android:backgroundTint="@color/white" />
-
-    <!-- Bottom Navigation -->
-    <androidx.cardview.widget.CardView
-        android:id="@+id/bottom_navigation_card"
+    <TextView
+        android:id="@+id/no_history_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_marginLeft="5dp"
-        android:layout_marginRight="5dp"
-        android:background="#1C2B46"
-        android:elevation="20dp"
-        app:cardCornerRadius="10dp">
+        android:layout_below="@id/no_data_animation"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:paddingHorizontal="40dp"
+        android:text="No photos yet\nEnhanced photos you download will show up here."
+        android:textAppearance="@style/TextAppearance.Duster.Body"
+        android:visibility="gone" />
 
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/bottom_navigation"
-            android:layout_width="match_parent"
-            android:layout_height="70dp"
-            android:background="#1C2B46"
-            app:itemIconTint="@color/white"
-            app:itemTextColor="@color/white"
-            app:labelVisibilityMode="labeled"
-            app:menu="@menu/bottom_navigation" />
-    </androidx.cardview.widget.CardView>
+    <include
+        android:id="@+id/bottom_navigation"
+        layout="@layout/ds_bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true" />
 
 </RelativeLayout>

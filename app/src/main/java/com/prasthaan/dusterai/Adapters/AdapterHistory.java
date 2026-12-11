@@ -109,6 +109,14 @@ public class AdapterHistory extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 Intent intent = new Intent(context, ImagePreviewActivity.class);
                 intent.putExtra("imagePath", model.getImagePath());
                 context.startActivity(intent);
+            });
+
+            // In-app reporting of offensive AI-generated content (Play AI-Generated Content policy)
+            featureHolder.reportButton.setOnClickListener(v -> {
+                if (context instanceof android.app.Activity) {
+                    com.prasthaan.dusterai.ReportHelper.showReportDialog((android.app.Activity) context,
+                            "History", java.util.Collections.singletonList("local:" + model.getFileName()));
+                }
 //                Intent intent = new Intent(view.getContext(), ProcessingActivity.class);
 //                String text = featureHolder.textView.getText().toString();
 //                intent.putExtra("text_key", text);
@@ -233,9 +241,11 @@ public class AdapterHistory extends RecyclerView.Adapter<RecyclerView.ViewHolder
     public static class FeatureViewHolder extends RecyclerView.ViewHolder {
         ImageView imageView;
         TextView textViewFileName, textViewDate;
+        View reportButton;
 
         public FeatureViewHolder(@NonNull View itemView) {
             super(itemView);
+            reportButton = itemView.findViewById(R.id.history_report);
             imageView = itemView.findViewById(R.id.history_image);
             textViewFileName = itemView.findViewById(R.id.history_filename);
             textViewDate = itemView.findViewById(R.id.history_date);

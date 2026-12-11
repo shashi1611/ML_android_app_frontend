@@ -4,4 +4,35 @@
     <color name="white">#FFFFFFFF</color>
     <color name="BLUE">#1565C0</color>
     <color name="material_dynamic_primary99">#6200EE</color>
+
+    <!-- ===== Duster AI design system (dark) ===== -->
+    <!-- Surfaces -->
+    <color name="ds_background">#0B1120</color>
+    <color name="ds_surface">#121A2B</color>
+    <color name="ds_surface_high">#1A2438</color>
+    <color name="ds_surface_highest">#232F47</color>
+    <color name="ds_outline">#2B3852</color>
+    <color name="ds_outline_soft">#1F2A40</color>
+
+    <!-- Brand -->
+    <color name="ds_primary">#5B8CFF</color>
+    <color name="ds_primary_pressed">#4A78E6</color>
+    <color name="ds_accent">#8B5CF6</color>
+    <color name="ds_primary_container">#1E2E57</color>
+    <color name="ds_on_primary">#FFFFFF</color>
+    <color name="ds_on_primary_container">#D6E2FF</color>
+
+    <!-- Text -->
+    <color name="ds_on_surface">#EEF2FA</color>
+    <color name="ds_on_surface_variant">#94A3BD</color>
+    <color name="ds_on_surface_muted">#64748B</color>
+
+    <!-- Status -->
+    <color name="ds_danger">#FF7A7A</color>
+    <color name="ds_success">#4ADE80</color>
+    <color name="ds_warning">#FBBF24</color>
+
+    <!-- Overlays -->
+    <color name="ds_scrim">#B30B1120</color>
+    <color name="ds_scrim_clear">#000B1120</color>
 </resources>

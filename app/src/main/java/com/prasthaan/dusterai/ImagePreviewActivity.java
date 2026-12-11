@@ -36,5 +36,13 @@ public class ImagePreviewActivity extends AppCompatActivity {
                     .load(new File(imagePath))
                     .into(fullImageView);
         }
+
+        findViewById(R.id.preview_close).setOnClickListener(v -> finish());
+
+        // In-app reporting of offensive AI-generated content (Play AI-Generated Content policy)
+        findViewById(R.id.preview_report).setOnClickListener(v ->
+                ReportHelper.showReportDialog(this, "History",
+                        java.util.Collections.singletonList(
+                                "local:" + (imagePath != null ? new File(imagePath).getName() : "unknown"))));
     }
 }

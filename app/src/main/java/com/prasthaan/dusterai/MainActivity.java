@@ -105,6 +105,7 @@ public class MainActivity extends BaseMenuActivity {
             // Initial scale for animation
             dot.setScaleX(i == activePosition ? 1.4f : 1f);
             dot.setScaleY(i == activePosition ? 1.4f : 1f);
+            dot.setAlpha(i == activePosition ? 1f : 0.4f);
 
             dotContainer.addView(dot);
 
@@ -122,12 +123,12 @@ public class MainActivity extends BaseMenuActivity {
     private void popupSnackbarForCompleteUpdate() {
         Snackbar snackbar =
                 Snackbar.make(
-                        findViewById(R.id.recyclerView_feat_list),
+                        findViewById(R.id.bottom_navigation),
                         "An update has just been downloaded.",
                         Snackbar.LENGTH_INDEFINITE);
         snackbar.setAction("RESTART", view -> appUpdateManager.completeUpdate());
         snackbar.setActionTextColor(
-                getResources().getColor(android.R.color.holo_blue_dark));
+                getResources().getColor(R.color.ds_primary));
         snackbar.show();
     }
 
@@ -155,7 +156,8 @@ public class MainActivity extends BaseMenuActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
+        // Removed FLAG_LAYOUT_NO_LIMITS: it hid system-bar insets; EdgeToEdge + BaseMenuActivity handle insets.
+        // getWindow().setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
         if (!isConnected()) {
             startActivity(new Intent(this, NoInternetActivity.class));
             finish();
@@ -287,7 +289,7 @@ public class MainActivity extends BaseMenuActivity {
         listImageRestoration.add(new FeatListModalImageRestoration(R.drawable.fourxfeatcard, "Enhance 4X"));
         FeatListModalAdapterImageRestoration featListModalAdapterImageRestoration = new FeatListModalAdapterImageRestoration(listImageRestoration, this);
         recyclerViewImageRestoration.setAdapter(featListModalAdapterImageRestoration);
-        LinearLayoutManager layoutManagerImageRestoratiion = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
+        LinearLayoutManager layoutManagerImageRestoratiion = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
         recyclerViewImageRestoration.setLayoutManager(layoutManagerImageRestoratiion);
         recyclerViewImageRestoration.setNestedScrollingEnabled(false);
         recyclerViewImageRestoration.setOverScrollMode(View.OVER_SCROLL_NEVER);

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Loading state shown over the result image until Glide delivers it. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/result_loading_overlay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ds_surface"
+    android:clickable="true"
+    android:focusable="false">
+
+    <View
+        android:id="@+id/result_shimmer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/ds_shimmer"
+        android:rotation="12"
+        android:scaleY="1.4" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="132dp"
+            android:layout_height="132dp">
+
+            <View
+                android:id="@+id/result_halo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/ds_glow_halo" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/result_ring"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                app:indicatorColor="@color/ds_primary"
+                app:indicatorSize="92dp"
+                app:trackColor="@color/ds_surface_highest"
+                app:trackCornerRadius="3dp"
+                app:trackThickness="4dp" />
+
+            <ImageView
+                android:id="@+id/result_sparkle"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:background="@drawable/ds_icon_circle"
+                android:contentDescription="@null"
+                android:padding="14dp"
+                android:src="@drawable/ic_sparkle"
+                app:tint="@color/ds_on_primary_container" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Loading your enhanced photo"
+            android:textAppearance="@style/TextAppearance.Duster.Subtitle" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Downloading the full-resolution result…"
+            android:textAppearance="@style/TextAppearance.Duster.Caption" />
+    </LinearLayout>
+</FrameLayout>

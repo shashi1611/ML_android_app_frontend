@@ -1,58 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Duster.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="8dp"
-    android:layout_marginTop="6dp"
-    android:background="#1C2B46"
-    android:backgroundTint="#1C2B46"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="6dp">
-    <!--    android:background="#1C2B46"-->
+    android:layout_marginTop="10dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardCornerRadius="18dp"
+    app:rippleColor="#225B8CFF">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/shiny_card_border"
-
+        android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="10dp">
 
-        <!-- Image Thumbnail -->
-        <ImageView
+        <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/history_image"
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:layout_marginEnd="12dp"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@color/ds_surface_high"
             android:contentDescription="Processed image preview"
-            android:scaleType="centerCrop" />
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Duster.Image" />
 
-        <!-- Filename and Date -->
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
             android:layout_weight="1"
-            android:gravity="center_vertical"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/history_filename"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="filename.jpg"
-                android:textColor="@android:color/white"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:ellipsize="middle"
+                android:singleLine="true"
+                android:text="duster_ai_1733900000000.jpg"
+                android:textAppearance="@style/TextAppearance.Duster.Subtitle"
+                android:textSize="15sp" />
 
             <TextView
                 android:id="@+id/history_date"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="12 June 2025, 3:45 PM"
-                android:textColor="@android:color/darker_gray"
-                android:textSize="14sp" />
+                android:layout_marginTop="4dp"
+                android:text="12 Jun 2025, 03:45 PM"
+                android:textAppearance="@style/TextAppearance.Duster.Caption" />
         </LinearLayout>
+
+        <!-- Report offensive AI-generated content (Play policy) -->
+        <ImageButton
+            android:id="@+id/history_report"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="4dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Report this image"
+            android:padding="11dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_flag"
+            app:tint="@color/ds_on_surface_muted" />
     </LinearLayout>
-
-</androidx.cardview.widget.CardView>
-
+</com.google.android.material.card.MaterialCardView>

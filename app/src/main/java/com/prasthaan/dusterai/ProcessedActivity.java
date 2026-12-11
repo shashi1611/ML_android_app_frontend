@@ -14,6 +14,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.util.DisplayMetrics;
 import android.util.Log;
+import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.FrameLayout;
@@ -131,7 +132,8 @@ public class ProcessedActivity extends BaseMenuActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
+        // Removed FLAG_LAYOUT_NO_LIMITS: it hid system-bar insets; EdgeToEdge + BaseMenuActivity handle insets.
+        // getWindow().setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
         setContentView(R.layout.activity_processed);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -155,19 +157,20 @@ public class ProcessedActivity extends BaseMenuActivity {
                 JSONObject jsonObject = new JSONObject(presignedUrl);
                 imageUrl = jsonObject.getString("output"); // Extract the actual URL
 
-                Glide.with(this)
-                        .load(imageUrl)
-                        .placeholder(R.drawable.loadingimagepleasewait)
-                        .error(R.drawable.errorloadingimage)
-                        .into(imageView);
+                // Animated loading overlay until the full-resolution result arrives
+                LoadingAnimations.loadResult(this, imageUrl, imageView);
 
             } catch (JSONException e) {
                 Log.e("GLIDE", "Failed to parse URL JSON: " + e.getMessage(), e);
+                imageView.setImageResource(R.drawable.errorloadingimage);
+                findViewById(R.id.result_loading_overlay).setVisibility(View.GONE);
             }
 
 
         } else {
             Toast.makeText(this, "Image URL not received", Toast.LENGTH_SHORT).show();
+            imageView.setImageResource(R.drawable.errorloadingimage);
+            findViewById(R.id.result_loading_overlay).setVisibility(View.GONE);
         }
 
 
@@ -270,6 +273,11 @@ public class ProcessedActivity extends BaseMenuActivity {
         });
 
 //        <<<<<<<<<<<<<<<<<<<<<<<<<<<<ad part>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+        // In-app reporting of offensive AI-generated content (Play AI-Generated Content policy)
+        findViewById(R.id.report_content_button).setOnClickListener(v ->
+                ReportHelper.showReportDialog(this, "Enhance image",
+                        java.util.Collections.singletonList(imageUrl)));
 
         // Ads disabled: banner ad loading commented out.
 //        MobileAds.initialize(this, initializationStatus -> {
@@ -396,6 +404,8 @@ public class ProcessedActivity extends BaseMenuActivity {
     }
 
     public void shareImageFromPresignedUrl(String imageUrl) {
+        // Animate the Share button while the image downloads for the share sheet
+        Runnable restoreShare = LoadingAnimations.buttonBusy(btnShare, "Preparing");
         new Thread(() -> {
             try {
                 // Download image from presigned URL
@@ -405,6 +415,7 @@ public class ProcessedActivity extends BaseMenuActivity {
                 connection.connect();
 
                 if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
+                    restoreShare.run();
                     runOnUiThread(() -> Toast.makeText(this, "Failed to download image!", Toast.LENGTH_SHORT).show());
                     return;
                 }
@@ -434,10 +445,12 @@ public class ProcessedActivity extends BaseMenuActivity {
                 shareIntent.putExtra(Intent.EXTRA_STREAM, contentUri);
                 shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
+                restoreShare.run();
                 runOnUiThread(() -> startActivity(Intent.createChooser(shareIntent, "Share Image via")));
 
             } catch (Exception e) {
                 e.printStackTrace();
+                restoreShare.run();
                 runOnUiThread(() -> Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show());
             }
         }).start();

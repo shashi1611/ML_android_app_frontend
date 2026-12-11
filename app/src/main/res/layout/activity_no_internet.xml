@@ -1,24 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@drawable/ds_header_glow"
+    android:fitsSystemWindows="true"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="32dp">
 
-    <!-- Background ImageView instead of background drawable -->
     <ImageView
-        android:id="@+id/bg_image"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:scaleType="fitXY"
-        android:src="@drawable/no_internet" />
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:background="@drawable/ds_icon_circle"
+        android:contentDescription="@null"
+        android:padding="26dp"
+        android:src="@drawable/ic_wifi_off"
+        app:tint="@color/ds_primary" />
 
-    <!-- Retry Button anchored to the bottom center -->
-    <Button
-        android:id="@+id/btn_retry"
+    <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="60dp"
-        android:text="Retry" />
-</RelativeLayout>
+        android:layout_marginTop="28dp"
+        android:text="You're offline"
+        android:textAppearance="@style/TextAppearance.Duster.Display" />
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="Duster AI needs an internet connection to enhance your photos. Check your Wi-Fi or mobile data and try again."
+        android:textAppearance="@style/TextAppearance.Duster.Body" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_retry"
+        style="@style/Widget.Duster.Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="32dp"
+        android:text="Try again" />
+</LinearLayout>

@@ -22,6 +22,28 @@ public abstract class BaseMenuActivity extends AppCompatActivity {
 //        bottomNavigationView = findViewById(R.id.bottom_navigation);
     }
 
+    /**
+     * Edge-to-edge insets for every screen with the bottom bar: the screen root is padded for the
+     * status bar, and the bottom inset is left to the BottomNavigationView so it extends behind
+     * the gesture/navigation bar in its own surface color.
+     */
+    @Override
+    protected void onPostCreate(Bundle savedInstanceState) {
+        super.onPostCreate(savedInstanceState);
+        android.view.ViewGroup content = findViewById(android.R.id.content);
+        if (content == null || content.getChildCount() == 0) return;
+        android.view.View root = content.getChildAt(0);
+        boolean hasBottomNav = findViewById(R.id.bottom_navigation) != null;
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+            androidx.core.graphics.Insets bars = insets.getInsets(
+                    androidx.core.view.WindowInsetsCompat.Type.systemBars()
+                            | androidx.core.view.WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(bars.left, bars.top, bars.right, hasBottomNav ? 0 : bars.bottom);
+            return insets;
+        });
+        androidx.core.view.ViewCompat.requestApplyInsets(root);
+    }
+
     @Override
     protected void onResume() {
         super.onResume();

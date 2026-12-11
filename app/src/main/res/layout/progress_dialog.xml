@@ -1,46 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@android:color/transparent"
-    android:gravity="center"> <!-- Semi-transparent background -->
+<!-- Shown while the server processes the image.
+     ProcessingActivity shows the user's photo in gen_preview, sweeps gen_scan_beam over it,
+     rotates gen_stage messages and fills gen_progress / timer_text from the countdown. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="320dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/ds_dialog_bg"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingHorizontal="40dp"
+    android:paddingTop="32dp"
+    android:paddingBottom="28dp">
 
-    <!-- Circular Progress Bar -->
-    <LinearLayout
+    <!-- Photo being enhanced -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/gen_frame"
+        android:layout_width="match_parent"
+        android:layout_height="240dp"
+        app:cardBackgroundColor="@color/ds_surface_high"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/ds_primary_container"
+        app:strokeWidth="1dp">
+
+        <ImageView
+            android:id="@+id/gen_preview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Photo being enhanced"
+            android:scaleType="centerCrop" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/ds_photo_scrim" />
+
+        <View
+            android:id="@+id/gen_scan_beam"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:background="@drawable/ds_scan_beam" />
+
+        <!-- Pulsing sparkle badge -->
+        <FrameLayout
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="4dp">
+
+            <View
+                android:id="@+id/gen_halo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/ds_glow_halo" />
+
+            <ImageView
+                android:id="@+id/gen_sparkle"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:background="@drawable/ds_icon_circle"
+                android:contentDescription="@null"
+                android:padding="9dp"
+                android:src="@drawable/ic_sparkle"
+                app:tint="@color/ds_on_primary_container" />
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:background="@drawable/rounded_bg"
+        android:layout_marginTop="24dp"
+        android:text="Enhancing your photo"
+        android:textAppearance="@style/TextAppearance.Duster.Title" />
+
+    <TextView
+        android:id="@+id/gen_stage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
         android:gravity="center"
-        android:orientation="vertical"
-        android:padding="30dp">
+        android:minLines="1"
+        android:text="Analyzing your photo…"
+        android:textAppearance="@style/TextAppearance.Duster.Body"
+        android:textColor="@color/ds_on_surface_variant" />
 
-        <ProgressBar
-            android:id="@+id/progressBar"
-            style="?android:attr/progressBarStyleLarge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:indeterminate="true"
-            android:visibility="visible" />
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/gen_progress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:max="1000"
+        app:indicatorColor="@color/ds_primary"
+        app:trackColor="@color/ds_surface_highest"
+        app:trackCornerRadius="4dp"
+        app:trackThickness="6dp" />
 
-        <!-- Countdown Timer Text -->
-        <TextView
-            android:id="@+id/timer_text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="15dp"
-            android:text="Generating: 120s remaining"
-            android:textColor="@android:color/white"
-            android:textSize="16sp" />
+    <TextView
+        android:id="@+id/timer_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:text="About 90s remaining"
+        android:textColor="@color/ds_primary"
+        android:textSize="13sp"
+        android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/minimize_app_textview"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="15dp"
-            android:text="Its time taking process you can minimize the app"
-            android:textColor="@android:color/white"
-            android:textSize="10sp" />
-    </LinearLayout>
-
-</RelativeLayout>
+    <TextView
+        android:id="@+id/minimize_app_textview"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="You can minimize the app. We'll notify you when it's ready."
+        android:textAppearance="@style/TextAppearance.Duster.Caption" />
+</LinearLayout>

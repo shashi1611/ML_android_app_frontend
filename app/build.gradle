@@ -84,6 +84,9 @@ dependencies {
     implementation 'com.google.firebase:firebase-analytics'
     //noinspection UseTomlInstead
     implementation 'com.google.firebase:firebase-messaging'
+    //noinspection UseTomlInstead
+    implementation 'com.google.firebase:firebase-firestore'
+    // in-app content reports (Play AI-Generated Content policy)
     // Add the dependencies for any other desired Firebase products
     // https://firebase.google.com/docs/android/setup#available-libraries
 
