@@ -159,7 +159,14 @@ public class ProcessingActivity extends BaseMenuActivity {
         View frame = progressDialog.findViewById(R.id.gen_frame);
         File source = imageFileFromFileUploader != null ? imageFileFromFileUploader : imageFileFromCamera;
         if (source != null) {
-            Glide.with(this).load(source).centerCrop().into(preview);
+            // The picked photo is always copied to the same path (original_image.jpg), so key the
+            // cache on its timestamp and size or Glide shows the previously picked photo.
+            Glide.with(this)
+                    .load(source)
+                    .signature(new com.bumptech.glide.signature.ObjectKey(
+                            source.lastModified() + "_" + source.length()))
+                    .centerCrop()
+                    .into(preview);
         }
 
         genAnimations.sharpenOver(preview, totalTimeSeconds * 1000L);
